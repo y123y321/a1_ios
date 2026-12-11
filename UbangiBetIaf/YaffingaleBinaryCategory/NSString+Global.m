@@ -964,8 +964,8 @@
 
 
 - (NSString *)qyFunc_returnWebUrl {
-    
-    NSString *string = [NSString stringWithFormat:@"%@%@", YZEWebApiUrl, self];
+    NSString *baseURL = [self hasPrefix:@"agreement/"] ? YZEApiUrl : YZEWebApiUrl;
+    NSString *string = [NSString stringWithFormat:@"%@%@", baseURL, self];
     NSString *url = [string stringByReplacingOccurrencesOfString:kHMD(":app_flg") withString:qyParm_MCOPackageName];
 
     return url;

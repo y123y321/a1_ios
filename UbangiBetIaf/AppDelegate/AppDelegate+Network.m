@@ -109,7 +109,7 @@
     if (!qyParm_isDev) {
         
         //正是服务器
-        NSString *api1 = @"https://uuacf-api.xinyuem.cn/v2/";
+        NSString *api1 = @"https://uuacf-api.xinyuem.cn/";
         NSString *api2 = @"https://p4adcs-h5.xinyuem.cn/";
         NSString *api3 = @"https://7kds-show.xinyuem.cn/";
         NSString *api4 = @"https://c1-static.xinyuem.cn/";
@@ -144,7 +144,7 @@
         
 //      B1_test 哒哒、声动星球、派对
         
-        NSString *api1 = @"https://api.b1test.top/v2/";
+        NSString *api1 = @"http://a1api.localhost/";
         NSString *api2 = @"https://simple-h5.b1test.top/";
         NSString *api3 = @"https://static.b1test.top/qcloud.php?action=createSignature";
         NSString *api4 = @"https://files.b1test.top/";

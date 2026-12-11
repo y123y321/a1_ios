@@ -345,7 +345,7 @@ return [predicate evaluateWithObject:content];
     
     NSString *mdtString = [NSString randomString:16];
     NSString *signString =  [[NSUserDefaults standardUserDefaults] objectForKey:@"YZImageSign"];
-    NSString *hashString = [NSString stringWithFormat:@"/v2/%@@%@@%@@%@",path,currentTime,mdtString,signString];
+    NSString *hashString = [NSString stringWithFormat:@"/%@@%@@%@@%@",path,currentTime,mdtString,signString];
     NSString *defenseSign = [NSString stringWithFormat:@"%@-%@-%@" ,currentTime ,mdtString,hashString.md5String];
     return defenseSign;
 }
