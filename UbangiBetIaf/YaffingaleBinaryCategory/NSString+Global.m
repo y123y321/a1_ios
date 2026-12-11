@@ -964,11 +964,12 @@
 
 
 - (NSString *)qyFunc_returnWebUrl {
-    NSString *baseURL = [self hasPrefix:@"agreement/"] ? YZEApiUrl : YZEWebApiUrl;
-    NSString *string = [NSString stringWithFormat:@"%@%@", baseURL, self];
-    NSString *url = [string stringByReplacingOccurrencesOfString:kHMD(":app_flg") withString:qyParm_MCOPackageName];
-
-    return url;
+    NSString *path = [self stringByReplacingOccurrencesOfString:kHMD(":app_flg") withString:qyParm_MCOPackageName];
+    if ([path hasPrefix:@"agreement/"]) {
+        NSURL *url = [NSURL URLWithString:path relativeToURL:[NSURL URLWithString:YZEApiUrl ?: @""]];
+        return url.absoluteString ?: @"";
+    }
+    return [NSString stringWithFormat:@"%@%@", YZEWebApiUrl, path];
 }
 
 - (NSString *)qyFunc_returnWebUrlForKiwi {

@@ -121,7 +121,7 @@
     QYCLA_SettingBaseLayout *surroundingsLayout = [[QYCLA_SettingBaseLayout alloc] init];
     [surroundingsLayout qyFunc_setLayoutWithModel:surroundings];
     surroundings.operationBlock = ^(QYCLA_SettingBaseModel * _Nonnull item, NSIndexPath * _Nonnull indexPath) {
-        [weakSelf pushpro:true];
+        [weakSelf openAgreementList];
     };
     
     
@@ -147,9 +147,39 @@
     
 }
 
-- (void)pushpro:(BOOL)isuser {
-    NSString *str = [QYCLA_UserDefaults qyFunc_getUserModel].agreement_url;
-    [QYCLA_YZEGlobalTool qyFunc_pushWebVC:[str qyFunc_returnWebUrlForKiwi]];
+- (void)openAgreementList {
+    NSString *url = [QYCLA_UserDefaults qyFunc_getUserModel].agreement_url;
+    if ([self openAgreementListURL:url]) return;
+
+    __weak typeof(self) weakSelf = self;
+    [QYCLA_CommonRequestManager qyFunc_getSelfUserInfoWithSuccessHandler:^{
+        NSString *freshURL = [QYCLA_UserDefaults qyFunc_getUserModel].agreement_url;
+        if (![weakSelf openAgreementListURL:freshURL] && weakSelf.view.window) {
+            [Toast showTipsViewWithString:@"暂时无法打开平台协议"];
+        }
+    }];
+}
+
+- (BOOL)openAgreementListURL:(NSString *)url {
+    if (!url.length || !self.view.window) return NO;
+    NSURLComponents *directory = [NSURLComponents componentsWithString:url];
+    NSURLComponents *api = [NSURLComponents componentsWithString:YZEApiUrl ?: @""];
+    BOOL https = [api.scheme.lowercaseString isEqualToString:@"https"];
+    BOOL local = [YZEJPushEnvironment isEqualToString:@"dev"] &&
+                 [api.scheme.lowercaseString isEqualToString:@"http"] &&
+                 [api.host.lowercaseString isEqualToString:@"a1api.localhost"];
+    NSInteger defaultPort = https ? 443 : 80;
+    NSInteger directoryPort = directory.port ? directory.port.integerValue : defaultPort;
+    NSInteger apiPort = api.port ? api.port.integerValue : defaultPort;
+    NSURLQueryItem *appID = directory.queryItems.firstObject;
+    if ((!https && !local) || ![directory.scheme.lowercaseString isEqualToString:api.scheme.lowercaseString] ||
+        ![directory.host.lowercaseString isEqualToString:api.host.lowercaseString] || directoryPort != apiPort ||
+        ![directory.path isEqualToString:@"/index/agreementList"] || directory.user || directory.password ||
+        directory.fragment || directory.queryItems.count != 1 || ![appID.name isEqualToString:@"id"] ||
+        appID.value.integerValue <= 0) return NO;
+
+    [QYCLA_YZEGlobalTool qyFunc_pushWebVC:url];
+    return YES;
 }
 
 - (void)ChangeSurroundings {
