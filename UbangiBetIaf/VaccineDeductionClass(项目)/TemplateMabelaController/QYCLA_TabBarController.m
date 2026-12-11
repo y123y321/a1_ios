@@ -25,13 +25,10 @@
 #import "QYCLA_VoiceRoomTool.h"
 #import <AudioToolbox/AudioToolbox.h>
 
-#import "QYCLA_RecommendRoomView.h"
-#import "LEEAlert.h"
 #import <ZegoExpressEngine/ZegoExpressEngine.h>
 
 #import <UIControl+CYLTabBarControllerExtention.h>
 #import <Lottie/Lottie.h>
-#import "WHC_AutoLayout.h"
 #import "QYCLA_LoginController.h"
 #import "QYCLA_UserLsjView.h"
 #import "QYCLA_SVGPas.h"
@@ -97,8 +94,7 @@
     
     //版本更新
     [self qyFunc_checkUpdate];
-    //红包雨
-    [self qyFunc_checkRedPacket];
+    [RedPacketFloatManager start:self.view fire:NO];
     //签到
     [self qyFunc_checkPushRoom];
     
@@ -186,69 +182,6 @@
 }
 
 
-- (void)qyFunc_checkBackGift {
-
-    [[RequestManager shareInstance]qyFunc_requestWithPath:@"index/recallReward"  pamameters:@{} qySucHandler:^(id  _Nonnull responseObject) {
-        
-        NSDictionary *d = [responseObject objectForKey:@"d"];
-
-//        if ([d objectForKey:@"number"]) {
-            NSString *name = [d objectForKey:@"name"];
-            NSString *icon = [d objectForKey:@"icon"];
-            NSString *number = [NSString stringWithFormat:@"%@",[d objectForKey:@"number"]];
-            
-
-            UIView *popView = [UIView new];
-            popView.frame = CGRectMake(0, 0, kScaleWidth(320), kScaleWidth(400));
-            
-            
-            UIImageView *bg = [UIImageView qyFunc_markImageByName:@"bigr_back_bg"];
-            [popView addSubview:bg];
-            bg.whc_LeftSpace(0).whc_RightSpace(0).whc_BottomSpace(0).whc_Height(kScaleWidth(378));
-            
-            
-            UIImageView *img1 = [UIImageView new];
-            [img1 qyFunc_setImageWithUrl:icon];
-            [popView addSubview:img1];
-            img1.whc_SizeWH(kScaleWidth(170)).whc_CenterX(0).whc_TopSpace(kScaleWidth(18));
-
-            
-            UILabel *lab = [UILabel newLabByColor:kColor(0xE7B60E) font:kGlobelRegularFont(15)];
-            lab.text = [NSString stringWithFormat:@"%@*%@",name,number];
-            [popView addSubview:lab];
-            lab.whc_CenterX(0).whc_TopSpace(kScaleWidth(170));
-            
-            
-            UIImageView *bgt = [UIImageView qyFunc_markImageByName:@"bigr_back_title"];
-            [popView addSubview:bgt];
-            
-            bgt.whc_CenterX(0).whc_TopSpace(225).whc_Size(kScaleWidth(260), kScaleWidth(46));
-
-            UILabel *lab2 = [UILabel newLabByColor:kRGBColor(0xFFFFFF, 0.6) font:kGlobelRegularFont(15)];
-            lab2.text = [NSString stringWithFormat:@"%@",@"回归专属礼盒已放入背包快来开启吧!"];
-            [popView addSubview:lab2];
-            lab2.whc_CenterX(0).whc_TopSpace(kScaleWidth(275));
-
-            
-
-            UIButton *but = [UIButton new];
-//            [but setImage:kIMAGEMake(kHMD("recharge_close")) forState:UIControlStateNormal];
-            [popView addSubview:but];
-            but.whc_CenterX(0).whc_BottomSpace(kScaleWidth(40)).whc_Size(kScaleWidth(240), kScaleWidth(50));
-            [but addBlockForControlEvents:UIControlEventTouchUpInside block:^(id  _Nonnull sender) {
-                [LEEAlert closeWithCompletionBlock:^{
-                    [self qyFunc_showTeanagerTips];
-                }];
-            }];
-            [QYCLA_YZEGlobalTool qyFunc_showAlertCenterCustomView:popView isClickClose:false];
-//        }
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-    }];
-    
-}
-
-
-
 - (void)qyFunc_showTeanagerTips {
     kWeakObj(self);
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -257,7 +190,6 @@
         QYCLA_TeanagerTipsView *view = [QYCLA_TeanagerTipsView qyParm_tipsView];
         if (view == nil) {
             dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                [self qyFunc_checkRecommnd];
                 [self qyFunc_checkSignin];
             });
         }else{
@@ -267,129 +199,6 @@
         }
     });
 }
-
-- (void)qyFunc_checkRecommnd {
-    
-    NSUserDefaults *userDefault = [NSUserDefaults standardUserDefaults];
-    
-    NSString *key1 = kHMD("today_opened_ids");
-    NSString *key2 = kHMD("history_opened_ids");
-    if (![userDefault objectForKey:key1]) {
-        [userDefault setObject:@"" forKey:key1];
-
-    }
-    if (![userDefault objectForKey:key2]) {
-        [userDefault setObject:@"" forKey:key2];
-
-    }
-
-    [[RequestManager shareInstance]qyFunc_requestWithPath:kHMD("app/basic/activityPopup") pamameters:@{key2:[userDefault objectForKey:key2],key1:[userDefault objectForKey:key1]} qySucHandler:^(id  _Nonnull responseObject) {
-
-        NSDictionary *d = [responseObject objectForKey:@"d"];
-
-        if ([d objectForKey:kHMD("popup")]) {
-
-            NSDictionary *pop = [d objectForKey:kHMD("popup")];
-
-            if ([pop objectForKey:kHMD("activity_popup_id")]) {
-
-                UIView *popView = [UIView new];
-                popView.frame = CGRectMake(0, 0, kScaleWidth(280), kScaleWidth(400));
-                
-                
-                
-                
-                UIImageView *img1 = [UIImageView new];
-                [img1 qyFunc_setImageWithUrl:[pop objectForKey:kHMD("activity_popup_img")]];
-
-                [popView addSubview:img1];
-                img1.layer.masksToBounds = true;
-                img1.layer.cornerRadius = kScaleWidth(12);
-                img1.whc_Size(kScaleWidth(277), kScaleWidth(353)).whc_CenterX(0).whc_TopSpace(0);
-                img1.userInteractionEnabled = true;
-                [img1 addGestureRecognizer:[[UITapGestureRecognizer alloc]initWithActionBlock:^(id  _Nonnull sender) {
-                    [LEEAlert closeWithCompletionBlock:^{
-                        
-                        if ([pop objectForKey:kHMD("activity_popup_type")]) {
-
-                            NSString *strtype = [NSString stringWithFormat:@"%@",[pop objectForKey:@"activity_popup_type"]];
-                            NSString *strtypeprm = [NSString stringWithFormat:@"%@",[pop objectForKey:@"activity_popup_url"]];
-                            
-                            if ([strtype isEqualToString:kHMD("room")]) {
-
-                                [QYCLA_VoiceRoomTool qyFunc_userEnterRoomWithCurrentController:[QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor] inviteUserId:@"" room_id:strtypeprm room_password:@"" qySucHandler:^(QYCLA_VoiceRoomBaseModel * _Nonnull qyParm_baseModel) {
-
-                                }];
-                            }else if ([strtype isEqualToString:kHMD("user")]){
-
-                                [QYCLA_YZEGlobalTool qyFunc_pushUserHomePage:strtypeprm];
-                            }else{
-                                [QYCLA_YZEGlobalTool qyFunc_pushWebVC:strtypeprm];
-                            }
-                        }
-                    }];
-                }]];
-                UIButton *but = [UIButton new];
-                [but setImage:kIMAGEMake(kHMD("recharge_close")) forState:UIControlStateNormal];
-
-                [popView addSubview:but];
-                but.whc_CenterX(0).whc_BottomSpace(0).whc_Size(kScaleWidth(24), kScaleWidth(24));
-                [but addBlockForControlEvents:UIControlEventTouchUpInside block:^(id  _Nonnull sender) {
-                    [LEEAlert closeWithCompletionBlock:^{
-                    }];
-                }];
-                [QYCLA_YZEGlobalTool qyFunc_showAlertCenterCustomView:popView isClickClose:true];
-
-                
-                NSString *strtypeprm23 = [NSString stringWithFormat:@"%@",[pop objectForKey:@"activity_popup_id"]];
-
-                NSDate *now = [NSDate date];
-                if ([userDefault objectForKey:kHMD("nowDateRecommnd")]) {
-                    NSDate *agoDate = [userDefault objectForKey:kHMD("nowDateRecommnd")];
-                    NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-                    [dateFormatter setDateFormat:@"yyyy-MM-dd"];
-                    NSString *ageDateString = [dateFormatter stringFromDate:agoDate];
-                    NSString *nowDateString = [dateFormatter stringFromDate:now];
-                    if (![ageDateString isEqualToString:nowDateString]) {
-                        [userDefault setObject:now forKey:kHMD("nowDateRecommnd")];
-                        [userDefault setObject:@"" forKey:key1];
-
-                    }
-                }else{
-                    [userDefault setObject:now forKey:kHMD("nowDateRecommnd")];
-                    [userDefault setObject:@"" forKey:key1];
-
-                }
-                
-                NSString *toat = [userDefault objectForKey:key1];
-                toat = [NSString stringWithFormat:@"%@,%@",toat,strtypeprm23];
-                [userDefault setObject:toat forKey:key1];
-                
-                NSString *toat2 = [userDefault objectForKey:key2];
-                NSArray *arr123 = [toat2 componentsSeparatedByString:@","];
-
-                BOOL needUpd = true;
-                for (NSString *str in arr123) {
-                    if ([str isEqualToString:strtypeprm23]) {
-                        needUpd = false;
-                        break;
-                    }
-                }
-                if (needUpd) {
-                    toat2 = [NSString stringWithFormat:@"%@,%@",toat2,strtypeprm23];
-                    [userDefault setObject:toat2 forKey:key2];
-                }
-                [userDefault synchronize];
-            }
-        }
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-    }];
-    
-    
-
-    
-}
-
 
 - (void)qyFunc_checkUpdate {
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -442,10 +251,6 @@
             [QYCLA_YZEGlobalTool qyFunc_showAlertCenterCustomView:view isClickClose:false];
         }];
     }else{
-//        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.8 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-//            [weakSelf qyFunc_checkBackGift];
-//        });
-        
         AsyncRunAfter(^{
             UIViewController * vc = [QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor];
             if ([vc isKindOfClass:[QYCLA_LoginController class]] ){
@@ -454,9 +259,6 @@
             if ([QYCLA_UserDefaults qyFunc_needHomeGuidance]) {
                 [self qyFunc_showTeanagerTips];
             }else{
-                
-                [self qyFunc_checkRecommnd];
-
                 [self qyFunc_checkSignin];
             }
         }, 2);
@@ -632,21 +434,6 @@
     }
 }
 
-
-- (void)qyFunc_checkRedPacket {
-    
-    [[RequestManager shareInstance] qyFunc_requestWithPath:kHMD("room/randreward/index") pamameters:@{} qySucHandler:^(id  _Nonnull responseObject) {
-
-        
-        NSDictionary *d = [responseObject valueForKey:@"d"];
-        [self qyFunc_redPacketInfoWithData:d];
-        
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-        
-    }];
-    
-    [RedPacketFloatManager start:self.view fire:NO];
-}
 
 - (void)qyFunc_redPacketStart:(NSNotification *)noti {
     
