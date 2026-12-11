@@ -28,7 +28,7 @@
     QYCLA_UserModel *qyParm_userModel = [QYCLA_UserDefaults qyFunc_getUserModel];
 
     
-    if (qyParm_userModel!= nil && qyParm_userModel.user_id.isNotBlank && qyParm_userModel.access_token.isNotBlank) {
+    if (qyParm_userModel!= nil && qyParm_userModel.user_id.isNotBlank && qyParm_userModel.key_id.length == 32) {
 
         if (qyParm_userModel.gender_type == YZEUserGenderUnset) {
 

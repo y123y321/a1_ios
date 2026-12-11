@@ -1,9 +1,9 @@
+#import "QYCLA_LoginController.h"
 
 #import "QYCLA_WQWPwdLoginVC.h"
 #import "WHC_AutoLayout.h"
 #import "QYCLA_GradientButton.h"
 #import "QYCLA_FeedbackController.h"
-#import "NSString+AES.h"
 #import "UITextField+JKInputLimit.h"
 #import "QYCLA_LoginThreeBindPhoneVC.h"
 #import "ForgetPassViewController.h"
@@ -255,7 +255,7 @@
         return;
     }
 
-    NSMutableDictionary *parameters = @{kHMD("phone"):str1,kHMD("password"):[str2 qyFunc_encryptWithAES2]}.mutableCopy;
+    NSMutableDictionary *parameters = @{kHMD("phone"):str1,kHMD("password"):str2}.mutableCopy;
     NSString* deviceId = [QYCLA_YZEGlobalTool qyFunc_getDeviceUniqueIdentifier];
     parameters[kHMD("shumei_device_id")] =deviceId;
     parameters[kHMD("more_account")] = @"Y";
@@ -270,11 +270,24 @@
             if (arr1.count > 0) {
                 QYCLA_LoginSelectVC *vc = [QYCLA_LoginSelectVC new];
                 vc.dataArray = arr1;
+                vc.changeAccount = self.changeAccount;
                 [[QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor].navigationController pushViewController:vc animated:true];
                 return;;
             }
         }
         
+        if ([data[@"key_id"] length] != 32) {
+            if ([data[@"error_code"] integerValue] == 10082) {
+                QYCLA_LoginController *login = [[QYCLA_LoginController alloc] init];
+                login.changeAccount = self.changeAccount;
+                [self.navigationController pushViewController:login animated:YES];
+                [Toast showTipsViewWithString:@"请使用短信验证码验证新设备"];
+            } else {
+                [Toast showTipsViewWithString:@"登录未完成，请重新登录"];
+            }
+            return;
+        }
+
         //退出IM消息推送
         if (self.changeAccount){
             [(AppDelegate *)[UIApplication sharedApplication].delegate quiteIM];

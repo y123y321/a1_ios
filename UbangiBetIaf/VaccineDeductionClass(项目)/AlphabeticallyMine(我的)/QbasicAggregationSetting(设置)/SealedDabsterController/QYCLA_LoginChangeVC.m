@@ -171,13 +171,19 @@
         return;
     }
    
+    if (currentModel.key_id.length != 32) {
+        [self pushToLoginVC];
+        return;
+    }
+
     NSMutableDictionary *dic = [NSMutableDictionary dictionary];
-    dic[@"token"] = currentModel.access_token;
+    dic[@"key_id"] = currentModel.key_id;
     dic[@"push_platform"] = @"jpush";
     [[RequestManager shareInstance] qyFunc_requestWithPath:@"account/login/switchAccount" pamameters:dic qySucHandler:^(id  _Nonnull responseObject) {
         //退出IM消息推送
         NSDictionary *data = [responseObject valueForKey:@"d"];
-        if (data.allKeys.count >0){
+        if ([data[@"key_id"] length] == 32) {
+            [(AppDelegate *)[UIApplication sharedApplication].delegate quiteIM];
             
             for (QYCLA_UserModel * model in self.cacheArray) {
                 if ([model.user_id isEqualToString:currentModel.user_id]){

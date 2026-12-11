@@ -2,7 +2,7 @@
 #import "QYCLA_UpdatePwdVC.h"
 #import "WHC_AutoLayout.h"
 #import "QYCLA_XZTimeCountdown.h"
-#import "NSString+AES.h"
+#import "AppDelegate+Logout.h"
 #import "UITextField+JKInputLimit.h"
 
 @interface QYCLA_UpdatePwdVC ()<UITextFieldDelegate>
@@ -203,10 +203,8 @@
         return;
     }
     
-    newPwd = [newPwd qyFunc_encryptWithAES2];
     NSMutableDictionary *dic = @{kHMD("new_password"):newPwd}.mutableCopy;
     if (oldPwd2.length > 0) {
-        oldPwd2 = [oldPwd2 qyFunc_encryptWithAES2];
         [dic setObject:oldPwd2 forKey:kHMD("old_password")];
     }
     if (![code isEqualToString:@"no"]) {
@@ -218,10 +216,9 @@
 }
 
 - (void)settingPwd:(NSDictionary *)parms {
-    MJWeakSelf
     [QYCLA_CommonRequestManager qyFunc_settingPwdWithParameters:parms qySucHandler:^(id  _Nonnull responseObject) {
-        [Toast showTipsViewWithString:@"设置成功"];
-        [weakSelf.navigationController popViewControllerAnimated:true];
+        [Toast showTipsViewWithString:@"密码设置成功，请重新登录"];
+        [(AppDelegate *)UIApplication.sharedApplication.delegate qyFunc_logoutWithTips:@""];
     }];
 }
 

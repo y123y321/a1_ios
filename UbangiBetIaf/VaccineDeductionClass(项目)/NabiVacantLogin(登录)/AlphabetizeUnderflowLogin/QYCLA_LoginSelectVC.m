@@ -2,6 +2,7 @@
 #import "QYCLA_LoginSelectVC.h"
 #import "WHC_AutoLayout.h"
 #import "QYCLA_GradientButton.h"
+#import "AppDelegate+Logout.h"
 
 @interface QYCLA_LoginSelectVC ()
 
@@ -31,11 +32,25 @@
             *stop = true;
         }
     }];
-    NSDictionary *dic = self.dataArray[index-10];
+    if (index < 10 || (NSUInteger)(index - 10) >= self.dataArray.count) return;
+    NSDictionary *dic = self.dataArray[index - 10];
+    NSString *token = [dic[@"token"] isKindOfClass:[NSString class]] ? dic[@"token"] : nil;
+    if (!token.length) {
+        [Toast showTipsViewWithString:@"请选择账号后重试"];
+        return;
+    }
     
-    [[RequestManager shareInstance]qyFunc_requestWithPath:@"account/login/phone" pamameters:@{kHMD("fast_login_token"):dic[kHMD("token")]} qySucHandler:^(id  _Nonnull responseObject) {
+    [[RequestManager shareInstance]qyFunc_requestWithPath:@"account/login/accountLogin" pamameters:@{kHMD("fast_login_token"):token} qySucHandler:^(id  _Nonnull responseObject) {
 
         NSDictionary *data = [responseObject valueForKey:@"d"];
+
+        if ([data[@"key_id"] length] != 32) {
+            [Toast showTipsViewWithString:@"登录未完成，请重新登录"];
+            return;
+        }
+        if (self.changeAccount) {
+            [(AppDelegate *)UIApplication.sharedApplication.delegate quiteIM];
+        }
 
         QYCLA_UserModel *userModel = [QYCLA_UserModel qyFunc_modelWithJson:data];
         [QYCLA_UserDefaults qyFunc_storeUserModel:userModel];

@@ -24,7 +24,6 @@
 #import <LEEAlert.h>
 #import <AdServices/AdServices.h>
 #import "QYCLA_BindPhoneController.h"
-#import "QYCLA_LoginThreeBindPhoneVC.h"
 #import "AppDelegate+Logout.h"
 #import "QYCLA_LoginSelectVC.h"
 
@@ -222,38 +221,6 @@
 
 
 
-- (void)qyFunc_loginWithParameters2:(NSMutableDictionary *)parameters{
-    kWeakObj(self);
-
-    NSString* deviceId = [QYCLA_YZEGlobalTool qyFunc_getDeviceUniqueIdentifier];
-    parameters[kHMD("shumei_device_id")] =deviceId;
-    NSString *url =@"account/login/thirdPartyLogin";
-    [[RequestManager shareInstance] qyFunc_requestWithPath:url pamameters:parameters qySucHandler:^(id  _Nonnull responseObject) {
-        NSDictionary *data = [responseObject valueForKey:@"d"];
-        kStrongObj(self);
-
-        NSString *str = [NSString stringWithFormat:@"%@",[data objectForKey:@"user_phone"]];
-        if (str.isNotBlank && ![str isEqualToString:@"0"]) {
-            [self loginSuc:data];
-        }else{
-            /// 苹果登录
-            NSString *str2 = [NSString stringWithFormat:@"%@",[data objectForKey:@"is_examine_flg"]];
-            if ([str2 isEqualToString:@"Y"] && [parameters[@"category"] isEqualToString:@"apple"]) {
-                [self qyFunc_loginWithParameters:parameters path:qyParm_MCOPhoneLogin];
-                return;;
-            }
-            
-            QYCLA_LoginThreeBindPhoneVC *bind = [[QYCLA_LoginThreeBindPhoneVC alloc] init];
-            bind.url = url;
-            bind.parms = parameters;
-            [self.navigationController pushViewController:bind animated:YES];
-        }
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-        
-    } showLoading:YES];
-  
-}
-
 //多账户登录
 - (void)qyFunc_loginWithParameters:(NSMutableDictionary *)parameters path:(NSString *)path {
     NSString* deviceId = [QYCLA_YZEGlobalTool qyFunc_getDeviceUniqueIdentifier];
@@ -272,11 +239,17 @@
                 
                 QYCLA_LoginSelectVC *vc = [QYCLA_LoginSelectVC new];
                 vc.dataArray = arr1;
+                vc.changeAccount = self.changeAccount;
                 [[QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor].navigationController pushViewController:vc animated:true];
                 return;;
             }
         }
         
+        if ([data[@"key_id"] length] != 32) {
+            [Toast showTipsViewWithString:@"登录未完成，请重新获取验证码"];
+            return;
+        }
+
         //退出IM消息推送
         if (self.changeAccount){
             [(AppDelegate *)[UIApplication sharedApplication].delegate quiteIM];

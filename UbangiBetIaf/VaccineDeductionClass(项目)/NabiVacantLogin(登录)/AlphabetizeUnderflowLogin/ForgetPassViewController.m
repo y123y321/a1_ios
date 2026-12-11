@@ -9,7 +9,6 @@
 #import "ForgetPassViewController.h"
 #import "QYCLA_GradientButton.h"
 #import "UITextField+JKInputLimit.h"
-#import "NSString+AES.h"
 #import "AppDelegate+Logout.h"
 #import "QYCLA_LoginSelectVC.h"
 
@@ -298,7 +297,7 @@
  
     NSMutableDictionary *parameters = [NSMutableDictionary dictionary];
     parameters[kHMD("phone")] = self.phoneTextField.text;
-    parameters[kHMD("password")] = [self.passwordTextField.text qyFunc_encryptWithAES2];
+    parameters[kHMD("password")] = self.passwordTextField.text;
     parameters[kHMD("code")] = self.codeTextField.text;
     parameters[kHMD("more_account")] = @"Y";
 
@@ -316,11 +315,17 @@
             if (arr1.count > 0) {
                 QYCLA_LoginSelectVC *vc = [QYCLA_LoginSelectVC new];
                 vc.dataArray = arr1;
+                vc.changeAccount = self.changeAccount;
                 [[QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor].navigationController pushViewController:vc animated:true];
                 return;;
             }
         }
         
+        if ([data[@"key_id"] length] != 32) {
+            [Toast showTipsViewWithString:@"登录未完成，请重新获取验证码"];
+            return;
+        }
+
         //退出IM消息推送
         if (self.changeAccount){
             [(AppDelegate *)[UIApplication sharedApplication].delegate quiteIM];
