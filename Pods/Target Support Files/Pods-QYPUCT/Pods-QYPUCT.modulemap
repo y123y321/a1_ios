@@ -1,0 +1,6 @@
+module Pods_QYPUCT {
+  umbrella header "Pods-QYPUCT-umbrella.h"
+
+  export *
+  module * { export * }
+}

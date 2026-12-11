@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="QYCLA_XZCerReviewTypeView">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cvV-jf-PEo">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kPi-Mk-tDF">
+                            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4BF-B3-fj2">
+                                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                                    <subviews>
+                                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4ba-RB-qoj" customClass="QYCLA_PublicLabel">
+                                            <rect key="frame" x="100.5" y="363.5" width="213" height="40"/>
+                                            <string key="text">大神技能审核中… 
+
+ 3个工作日内会有审核结果，请耐心等待</string>
+                                            <fontDescription key="fontDescription" name=".PingFangSC-Regular" family=".AppleSimplifiedChineseFont" pointSize="12"/>
+                                            <color key="textColor" red="0.59999999999999998" green="0.59999999999999998" blue="0.59999999999999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <nil key="highlightedColor"/>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="type">
+                                                    <integer key="value" value="0"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                        </label>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="user_certification_reviewing.png" translatesAutoresizingMaskIntoConstraints="NO" id="lkS-vB-6gL">
+                                            <rect key="frame" x="132.5" y="194.5" width="149" height="149"/>
+                                            <constraints>
+                                                <constraint firstAttribute="width" secondItem="lkS-vB-6gL" secondAttribute="height" multiplier="1:1" id="9bi-hr-fkj"/>
+                                                <constraint firstAttribute="width" constant="149" id="XO6-iw-HyR"/>
+                                            </constraints>
+                                        </imageView>
+                                        <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="c1Y-mc-I5N" customClass="QYCLA_GradientButton">
+                                            <rect key="frame" x="15" y="583.5" width="384" height="44"/>
+                                            <color key="backgroundColor" red="0.54509803921568623" green="0.33333333333333331" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="44" id="p1o-Og-zS2"/>
+                                            </constraints>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                            <state key="normal" title="完成">
+                                                <color key="titleColor" red="0.99999600649999998" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </state>
+                                            <userDefinedRuntimeAttributes>
+                                                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                                    <integer key="value" value="22"/>
+                                                </userDefinedRuntimeAttribute>
+                                            </userDefinedRuntimeAttributes>
+                                            <connections>
+                                                <action selector="qyParm_cilkAction:" destination="iN0-l3-epB" eventType="touchUpInside" id="5lB-Ee-7N5"/>
+                                            </connections>
+                                        </button>
+                                        <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gBE-ws-mzO">
+                                            <rect key="frame" x="0.0" y="363.5" width="414" height="200"/>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="200" id="enc-72-P5l"/>
+                                            </constraints>
+                                            <wkWebViewConfiguration key="configuration">
+                                                <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                                <wkPreferences key="preferences"/>
+                                            </wkWebViewConfiguration>
+                                        </wkWebView>
+                                    </subviews>
+                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstItem="lkS-vB-6gL" firstAttribute="centerX" secondItem="4BF-B3-fj2" secondAttribute="centerX" id="8OP-hs-ri0"/>
+                                        <constraint firstItem="4ba-RB-qoj" firstAttribute="top" secondItem="lkS-vB-6gL" secondAttribute="bottom" constant="20" id="9Fo-CS-I2h"/>
+                                        <constraint firstAttribute="trailing" secondItem="gBE-ws-mzO" secondAttribute="trailing" id="BfP-2u-ePi"/>
+                                        <constraint firstAttribute="trailing" secondItem="c1Y-mc-I5N" secondAttribute="trailing" constant="15" id="Dol-vG-yHK"/>
+                                        <constraint firstItem="4ba-RB-qoj" firstAttribute="centerX" secondItem="lkS-vB-6gL" secondAttribute="centerX" id="Ic2-Pb-5mA"/>
+                                        <constraint firstItem="lkS-vB-6gL" firstAttribute="centerY" secondItem="4BF-B3-fj2" secondAttribute="centerY" multiplier="0.6" id="LnR-if-KYj"/>
+                                        <constraint firstItem="c1Y-mc-I5N" firstAttribute="top" secondItem="gBE-ws-mzO" secondAttribute="bottom" constant="20" id="Pqx-sD-23A"/>
+                                        <constraint firstItem="c1Y-mc-I5N" firstAttribute="leading" secondItem="4BF-B3-fj2" secondAttribute="leading" constant="15" id="VLP-ol-NJx"/>
+                                        <constraint firstItem="gBE-ws-mzO" firstAttribute="top" secondItem="lkS-vB-6gL" secondAttribute="bottom" constant="20" id="gMZ-sn-E63"/>
+                                        <constraint firstItem="c1Y-mc-I5N" firstAttribute="centerX" secondItem="4BF-B3-fj2" secondAttribute="centerX" id="hoZ-MW-ER8"/>
+                                        <constraint firstItem="gBE-ws-mzO" firstAttribute="leading" secondItem="4BF-B3-fj2" secondAttribute="leading" id="qNb-xs-D85"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" red="0.96470588239999999" green="0.96862745100000003" blue="0.97647058819999999" alpha="1" colorSpace="calibratedRGB"/>
+                            <constraints>
+                                <constraint firstAttribute="trailing" secondItem="4BF-B3-fj2" secondAttribute="trailing" id="0PM-QQ-ooi"/>
+                                <constraint firstItem="4BF-B3-fj2" firstAttribute="height" secondItem="kPi-Mk-tDF" secondAttribute="height" id="KI1-jC-efU"/>
+                                <constraint firstItem="4BF-B3-fj2" firstAttribute="leading" secondItem="kPi-Mk-tDF" secondAttribute="leading" id="kNw-XI-VPS"/>
+                                <constraint firstItem="4BF-B3-fj2" firstAttribute="top" secondItem="kPi-Mk-tDF" secondAttribute="top" id="mzc-0z-Uqw"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="kPi-Mk-tDF" firstAttribute="height" secondItem="JnL-zP-ywA" secondAttribute="height" id="4eX-5z-yCw"/>
+                        <constraint firstItem="lM6-K2-Lyh" firstAttribute="bottom" secondItem="kPi-Mk-tDF" secondAttribute="bottom" id="5iJ-ob-Mjh"/>
+                        <constraint firstItem="kPi-Mk-tDF" firstAttribute="width" secondItem="JnL-zP-ywA" secondAttribute="width" id="ReJ-Ay-6hk"/>
+                        <constraint firstItem="lM6-K2-Lyh" firstAttribute="trailing" secondItem="kPi-Mk-tDF" secondAttribute="trailing" id="Tt4-yg-Sf7"/>
+                        <constraint firstItem="kPi-Mk-tDF" firstAttribute="top" secondItem="lM6-K2-Lyh" secondAttribute="top" id="Xa0-LZ-WaQ"/>
+                        <constraint firstItem="kPi-Mk-tDF" firstAttribute="leading" secondItem="lM6-K2-Lyh" secondAttribute="leading" id="z2y-4W-LkI"/>
+                    </constraints>
+                    <viewLayoutGuide key="contentLayoutGuide" id="JnL-zP-ywA"/>
+                    <viewLayoutGuide key="frameLayoutGuide" id="lM6-K2-Lyh"/>
+                </scrollView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="cvV-jf-PEo" secondAttribute="trailing" id="0Mk-TX-4It"/>
+                <constraint firstItem="cvV-jf-PEo" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="4qX-LM-eVX"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="cvV-jf-PEo" secondAttribute="bottom" id="9gR-M1-BPe"/>
+                <constraint firstItem="cvV-jf-PEo" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="r5y-fj-1ZQ"/>
+            </constraints>
+            <connections>
+                <outlet property="qyParm_cilkSender" destination="c1Y-mc-I5N" id="SFF-gJ-4mr"/>
+                <outlet property="qyParm_typeImgView" destination="lkS-vB-6gL" id="14P-MC-f3x"/>
+                <outlet property="qyParm_typeLabel" destination="4ba-RB-qoj" id="o3H-PF-wLT"/>
+                <outlet property="webView" destination="gBE-ws-mzO" id="ODL-4a-JGt"/>
+            </connections>
+            <point key="canvasLocation" x="137.68115942028987" y="124.55357142857142"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="user_certification_reviewing.png" width="142" height="142"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

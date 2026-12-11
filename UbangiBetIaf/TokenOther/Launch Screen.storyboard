@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="Jbg-Qq-EKT"/>
+                        <viewControllerLayoutGuide type="bottom" id="GvE-kP-Ihd"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launch_one_bg.png" translatesAutoresizingMaskIntoConstraints="NO" id="nJJ-9C-pLj">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="launch_one_icon.png" translatesAutoresizingMaskIntoConstraints="NO" id="EKa-Vj-5DA">
+                                <rect key="frame" x="147" y="255" width="120" height="120"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="120" id="hFZ-N1-qPB"/>
+                                    <constraint firstAttribute="width" constant="120" id="vhN-bw-fke"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="EKa-Vj-5DA" firstAttribute="centerY" secondItem="nJJ-9C-pLj" secondAttribute="centerY" constant="-133" id="3Y9-d0-0hk"/>
+                            <constraint firstItem="nJJ-9C-pLj" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="4ta-JS-gNZ"/>
+                            <constraint firstAttribute="bottom" secondItem="nJJ-9C-pLj" secondAttribute="bottom" id="aK0-6U-Kpq"/>
+                            <constraint firstItem="nJJ-9C-pLj" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="h0E-Ww-Xe7"/>
+                            <constraint firstAttribute="trailing" secondItem="nJJ-9C-pLj" secondAttribute="trailing" id="jAs-KM-EJU"/>
+                            <constraint firstItem="EKa-Vj-5DA" firstAttribute="centerX" secondItem="nJJ-9C-pLj" secondAttribute="centerX" id="pN0-N6-VBE"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-45" y="291"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="launch_one_bg.png" width="375" height="812"/>
+        <image name="launch_one_icon.png" width="116" height="127"/>
+    </resources>
+</document>

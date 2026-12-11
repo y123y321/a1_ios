@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="DDLiveInfoPopView">
+            <rect key="frame" x="0.0" y="0.0" width="110" height="37"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="cqI-de-Gfj">
+                    <rect key="frame" x="0.0" y="0.0" width="37" height="37"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="cqI-de-Gfj" secondAttribute="height" multiplier="1:1" id="9Uc-1H-pyZ"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18.5"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="W64-pL-avr">
+                    <rect key="frame" x="39" y="0.0" width="66" height="37"/>
+                    <fontDescription key="fontDescription" type="system" weight="medium" pointSize="10"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Mxk-dR-DgG">
+                    <rect key="frame" x="0.0" y="0.0" width="110" height="37"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <connections>
+                        <action selector="btnLiveAction:" destination="iN0-l3-epB" eventType="touchUpInside" id="Yn0-j5-hgD"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.29999999999999999" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="W64-pL-avr" firstAttribute="leading" secondItem="cqI-de-Gfj" secondAttribute="trailing" constant="2" id="3lf-9X-Kak"/>
+                <constraint firstAttribute="bottom" secondItem="Mxk-dR-DgG" secondAttribute="bottom" id="71I-s1-yKf"/>
+                <constraint firstItem="W64-pL-avr" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="NNn-tF-U5i"/>
+                <constraint firstAttribute="bottom" secondItem="cqI-de-Gfj" secondAttribute="bottom" id="WiO-0N-qMi"/>
+                <constraint firstAttribute="bottom" secondItem="W64-pL-avr" secondAttribute="bottom" id="bL5-Ti-u3G"/>
+                <constraint firstAttribute="trailing" secondItem="W64-pL-avr" secondAttribute="trailing" constant="5" id="bie-2y-gpI"/>
+                <constraint firstItem="Mxk-dR-DgG" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="bjo-yT-Aie"/>
+                <constraint firstItem="cqI-de-Gfj" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="c2s-EI-B2p"/>
+                <constraint firstItem="Mxk-dR-DgG" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="kvt-pf-jnO"/>
+                <constraint firstItem="cqI-de-Gfj" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="sbR-bb-Akp"/>
+                <constraint firstAttribute="trailing" secondItem="Mxk-dR-DgG" secondAttribute="trailing" id="zUa-jW-3fu"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <userDefinedRuntimeAttributes>
+                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                    <real key="value" value="18.5"/>
+                </userDefinedRuntimeAttribute>
+            </userDefinedRuntimeAttributes>
+            <connections>
+                <outlet property="imageUser" destination="cqI-de-Gfj" id="3cg-9P-CZz"/>
+                <outlet property="labelName" destination="W64-pL-avr" id="h0K-VO-pxJ"/>
+            </connections>
+            <point key="canvasLocation" x="-85.496183206106863" y="241.19718309859155"/>
+        </view>
+    </objects>
+</document>

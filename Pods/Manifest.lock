@@ -1,0 +1,331 @@
+PODS:
+  - AFNetworking (4.0.1):
+    - AFNetworking/NSURLSession (= 4.0.1)
+    - AFNetworking/Reachability (= 4.0.1)
+    - AFNetworking/Security (= 4.0.1)
+    - AFNetworking/Serialization (= 4.0.1)
+    - AFNetworking/UIKit (= 4.0.1)
+  - AFNetworking/NSURLSession (4.0.1):
+    - AFNetworking/Reachability
+    - AFNetworking/Security
+    - AFNetworking/Serialization
+  - AFNetworking/Reachability (4.0.1)
+  - AFNetworking/Security (4.0.1)
+  - AFNetworking/Serialization (4.0.1)
+  - AFNetworking/UIKit (4.0.1):
+    - AFNetworking/NSURLSession
+  - AlipaySDK-iOS (15.8.16)
+  - ASValueTrackingSlider (0.12.1)
+  - BRPickerView (2.9.1):
+    - BRPickerView/All (= 2.9.1)
+  - BRPickerView/All (2.9.1):
+    - BRPickerView/Default
+    - BRPickerView/Deprecated
+  - BRPickerView/Core (2.9.1)
+  - BRPickerView/DatePicker (2.9.1):
+    - BRPickerView/Core
+  - BRPickerView/Default (2.9.1):
+    - BRPickerView/DatePicker
+    - BRPickerView/TextPicker
+  - BRPickerView/Deprecated (2.9.1):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/AddressPickerView (= 2.9.1)
+    - BRPickerView/Deprecated/Base (= 2.9.1)
+    - BRPickerView/Deprecated/StringPickerView (= 2.9.1)
+  - BRPickerView/Deprecated/AddressPickerView (2.9.1):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/Base
+  - BRPickerView/Deprecated/Base (2.9.1):
+    - BRPickerView/Core
+  - BRPickerView/Deprecated/StringPickerView (2.9.1):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/Base
+  - BRPickerView/TextPicker (2.9.1):
+    - BRPickerView/Core
+  - Bugly (2.6.1)
+  - CocoaAsyncSocket (7.6.5)
+  - CocoaHTTPServer (2.4):
+    - CocoaAsyncSocket
+    - CocoaLumberjack
+  - CocoaLumberjack (3.8.5):
+    - CocoaLumberjack/Core (= 3.8.5)
+  - CocoaLumberjack/Core (3.8.5)
+  - CYLTabBarController (1.29.2):
+    - CYLTabBarController/Core (= 1.29.2)
+  - CYLTabBarController/Core (1.29.2)
+  - FLEX (5.22.10)
+  - GKNavigationBar (1.9.0):
+    - GKNavigationBar/GestureHandle (= 1.9.0)
+    - GKNavigationBar/NavigationBar (= 1.9.0)
+  - GKNavigationBar/GestureHandle (1.9.0)
+  - GKNavigationBar/NavigationBar (1.9.0)
+  - GTMBase64 (1.0.1)
+  - GZIP (1.3.2)
+  - IQKeyboardManager (6.5.19)
+  - JJException (0.2.13):
+    - JJException/All (= 0.2.13)
+  - JJException/All (0.2.13):
+    - JJException/ARC
+    - JJException/DeallocBlock
+    - JJException/Main
+    - JJException/MRC
+    - JJException/Swizzle
+  - JJException/ARC (0.2.13):
+    - JJException/DeallocBlock
+    - JJException/Main
+    - JJException/Swizzle
+  - JJException/DeallocBlock (0.2.13)
+  - JJException/Main (0.2.13)
+  - JJException/MRC (0.2.13):
+    - JJException/Main
+    - JJException/Swizzle
+  - JJException/Swizzle (0.2.13)
+  - JXCategoryView (1.6.8)
+  - JXPagingView/Pager (1.1.18)
+  - LEEAlert (1.8.0):
+    - LEEAlert/Privacy (= 1.8.0)
+  - LEEAlert/Privacy (1.8.0)
+  - LookinServer (1.2.8):
+    - LookinServer/Core (= 1.2.8)
+  - LookinServer/Core (1.2.8)
+  - lottie-ios (2.5.3)
+  - MJRefresh (3.7.6)
+  - mob_sharesdk (4.4.32):
+    - mob_sharesdk/ShareSDK (= 4.4.32)
+    - MOBFoundation (>= 3.2.9)
+  - mob_sharesdk/ShareSDK (4.4.32):
+    - MOBFoundation (>= 3.2.9)
+  - mob_sharesdk/ShareSDKExtension (4.4.32):
+    - mob_sharesdk/ShareSDK
+    - MOBFoundation (>= 3.2.9)
+  - mob_sharesdk/ShareSDKPlatforms/Apple (4.4.32):
+    - mob_sharesdk/ShareSDK
+    - MOBFoundation (>= 3.2.9)
+  - mob_sharesdk/ShareSDKPlatforms/QQ (4.4.32):
+    - mob_sharesdk/ShareSDK
+    - MOBFoundation (>= 3.2.9)
+  - mob_sharesdk/ShareSDKPlatforms/WeChatFull (4.4.32):
+    - mob_sharesdk/ShareSDK
+    - MOBFoundation (>= 3.2.9)
+  - MOBFoundation (20241205)
+  - NTESBaseComponent (1.9)
+  - NTESQuickPass (3.6.0):
+    - NTESBaseComponent
+  - pop (1.0.12)
+  - Protobuf (3.29.1)
+  - QCloudCore (6.4.5):
+    - QCloudCore/Default (= 6.4.5)
+  - QCloudCore/Default (6.4.5):
+    - QCloudTrack/Beacon (= 6.4.5)
+  - QCloudCOSXML (6.4.5):
+    - QCloudCOSXML/Default (= 6.4.5)
+  - QCloudCOSXML/Default (6.4.5):
+    - QCloudCore (= 6.4.5)
+  - QCloudTrack/Beacon (6.4.5)
+  - QGVAPlayer (1.0.19)
+  - ReactiveObjC (3.1.1)
+  - SDWebImage (5.20.0):
+    - SDWebImage/Core (= 5.20.0)
+  - SDWebImage/Core (5.20.0)
+  - SnapKit (5.6.0)
+  - SocketRocket (0.7.1)
+  - SQLCipher (4.5.6):
+    - SQLCipher/standard (= 4.5.6)
+  - SQLCipher/common (4.5.6)
+  - SQLCipher/standard (4.5.6):
+    - SQLCipher/common
+  - SSZipArchive (2.4.3)
+  - SVGAPlayer (2.3.5):
+    - SVGAPlayer/Core (= 2.3.5)
+    - SVGAPlayer/ProtoFiles (= 2.3.5)
+  - SVGAPlayer/Core (2.3.5):
+    - SSZipArchive (>= 1.8.1)
+    - SVGAPlayer/ProtoFiles
+  - SVGAPlayer/ProtoFiles (2.3.5):
+    - Protobuf (~> 3.4)
+  - TXIMSDK_iOS (5.1.62)
+  - TZImagePickerController (3.8.8):
+    - TZImagePickerController/Basic (= 3.8.8)
+    - TZImagePickerController/Location (= 3.8.8)
+  - TZImagePickerController/Basic (3.8.8)
+  - TZImagePickerController/Location (3.8.8)
+  - UMAPM (1.9.10):
+    - UMCommon
+  - UMCommon (7.5.0):
+    - UMDevice
+  - UMDevice (3.4.0)
+  - WHC_ModelSqliteKit/SQLCipher (1.3.0):
+    - SQLCipher
+  - YYCache (1.0.4)
+  - YYCategories (1.0.4):
+    - YYCategories/no-arc (= 1.0.4)
+  - YYCategories/no-arc (1.0.4)
+  - YYImage (1.0.4):
+    - YYImage/Core (= 1.0.4)
+  - YYImage/Core (1.0.4)
+  - YYModel (1.0.4)
+  - YYText (1.0.7)
+  - YYWebImage (1.0.5):
+    - YYCache
+    - YYImage
+  - ZegoExpressAudio (3.21.0)
+
+DEPENDENCIES:
+  - AFNetworking (~> 4.0)
+  - AlipaySDK-iOS
+  - ASValueTrackingSlider
+  - BRPickerView
+  - Bugly
+  - CocoaHTTPServer
+  - CYLTabBarController (~> 1.29.1)
+  - FLEX
+  - GKNavigationBar
+  - GTMBase64
+  - GZIP (~> 1.3.0)
+  - IQKeyboardManager
+  - JJException
+  - JXCategoryView
+  - JXPagingView/Pager (= 1.1.18)
+  - LEEAlert
+  - LookinServer
+  - lottie-ios (~> 2.5.3)
+  - MJRefresh
+  - mob_sharesdk
+  - mob_sharesdk/ShareSDKExtension
+  - mob_sharesdk/ShareSDKPlatforms/Apple
+  - mob_sharesdk/ShareSDKPlatforms/QQ
+  - mob_sharesdk/ShareSDKPlatforms/WeChatFull
+  - NTESQuickPass
+  - pop
+  - QCloudCOSXML
+  - QGVAPlayer
+  - ReactiveObjC
+  - SDWebImage
+  - SnapKit (= 5.6.0)
+  - SocketRocket
+  - SSZipArchive
+  - SVGAPlayer (= 2.3.5)
+  - TXIMSDK_iOS
+  - TZImagePickerController
+  - UMAPM
+  - UMCommon
+  - UMDevice
+  - WHC_ModelSqliteKit/SQLCipher
+  - YYCache
+  - YYCategories
+  - YYImage
+  - YYModel
+  - YYText
+  - YYWebImage
+  - ZegoExpressAudio
+
+SPEC REPOS:
+  https://mirrors.tuna.tsinghua.edu.cn/git/CocoaPods/Specs.git:
+    - AFNetworking
+    - AlipaySDK-iOS
+    - ASValueTrackingSlider
+    - BRPickerView
+    - Bugly
+    - CocoaAsyncSocket
+    - CocoaHTTPServer
+    - CocoaLumberjack
+    - CYLTabBarController
+    - FLEX
+    - GKNavigationBar
+    - GTMBase64
+    - GZIP
+    - IQKeyboardManager
+    - JJException
+    - JXCategoryView
+    - JXPagingView
+    - LEEAlert
+    - LookinServer
+    - lottie-ios
+    - MJRefresh
+    - mob_sharesdk
+    - MOBFoundation
+    - NTESBaseComponent
+    - NTESQuickPass
+    - pop
+    - Protobuf
+    - QCloudCore
+    - QCloudCOSXML
+    - QCloudTrack
+    - QGVAPlayer
+    - ReactiveObjC
+    - SDWebImage
+    - SnapKit
+    - SocketRocket
+    - SQLCipher
+    - SSZipArchive
+    - SVGAPlayer
+    - TXIMSDK_iOS
+    - TZImagePickerController
+    - UMAPM
+    - UMCommon
+    - UMDevice
+    - WHC_ModelSqliteKit
+    - YYCache
+    - YYCategories
+    - YYImage
+    - YYModel
+    - YYText
+    - YYWebImage
+    - ZegoExpressAudio
+
+SPEC CHECKSUMS:
+  AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
+  AlipaySDK-iOS: 5e6011fbd546e7db6b43c1f527d164ee63f3d7cb
+  ASValueTrackingSlider: 5261de3fcf00adb339efc93885e8f0bc99e703cd
+  BRPickerView: 6dd69ea2c48e0a0abf1d197a705050e13143ee63
+  Bugly: 217ac2ce5f0f2626d43dbaa4f70764c953a26a31
+  CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
+  CocoaHTTPServer: 71538be9be526cf950cb4d9c9465153ea45cac99
+  CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
+  CYLTabBarController: db44b5901a28693a8a4279e4721b3aafdd36c178
+  FLEX: f21ee4f498eed3f8a1eded66b21939fd3b7a22ce
+  GKNavigationBar: 8f8de3179ee1afe737d43a546cfaec5a5f5e9160
+  GTMBase64: f0f91be06a7a20b84c8e4fee30c0430395091d82
+  GZIP: 3c0abf794bfce8c7cb34ea05a1837752416c8868
+  IQKeyboardManager: c8665b3396bd0b79402b4c573eac345a31c7d485
+  JJException: fce490b5c046078709283d38de73fe2f624bc14c
+  JXCategoryView: 262d503acea0b1278c79a1c25b7332ffaef4d518
+  JXPagingView: 34bc70f962404e1a0b092ef643e5ccf6882119b2
+  LEEAlert: 20b46f143287d749ec3e718059e064c175932807
+  LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
+  lottie-ios: a50d5c0160425cd4b01b852bb9578963e6d92d31
+  MJRefresh: 2fe7fb43a5167ceda20bb7e63f130c04fd1814a5
+  mob_sharesdk: 9768622582952c81cd49d881a6b8cca5b3f15c0a
+  MOBFoundation: 02f12e447148c6d0ada3b1db037744089fccbf69
+  NTESBaseComponent: 6d1fd6802c2340005d35db9daafe15ee6b9b976c
+  NTESQuickPass: 792bf61a1ddc41fb917e4c51ca4c0e912a765e38
+  pop: d582054913807fd11fd50bfe6a539d91c7e1a55a
+  Protobuf: 0c5a9e64f38aed73b5d1ff88a20112ce195cf909
+  QCloudCore: a1c543624fe34c5e98c92b7faf421a23f57ad5e3
+  QCloudCOSXML: 8185a7a51c7dce6ff1a25c725907f6beb270cd01
+  QCloudTrack: 6bf7aaa7e870d72fb4c9c88455dc63c7c65073b7
+  QGVAPlayer: a0bca68c9bd6f1c8de5ac2d10ddf98be6038cce9
+  ReactiveObjC: 011caa393aa0383245f2dcf9bf02e86b80b36040
+  SDWebImage: 73c6079366fea25fa4bb9640d5fb58f0893facd8
+  SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
+  SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
+  SQLCipher: 838309284f29953a28ad2e81d87d55ea6b7c74fd
+  SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
+  SVGAPlayer: bae4048710c948dc4de98971e35207d3bbed85ad
+  TXIMSDK_iOS: 4016cc84a61db57fc8ca024becf47ad229bbeef1
+  TZImagePickerController: d084a7b97c82d387e7669dd86dc9a9057500aacf
+  UMAPM: bce5ec6b56dda703f7f828b0126e85597c77bf75
+  UMCommon: 9bfb19a2f40c2521901dacb579bccb0b1cdba8da
+  UMDevice: dcdf7ec167387837559d149fbc7d793d984faf82
+  WHC_ModelSqliteKit: dfafef3ee872dedd9823395291fc80bf37eac46d
+  YYCache: 8105b6638f5e849296c71f331ff83891a4942952
+  YYCategories: 6bcd4314c6661a561410dce4a793379ebd306abd
+  YYImage: 1e1b62a9997399593e4b9c4ecfbbabbf1d3f3b54
+  YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
+  YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
+  YYWebImage: 5f7f36aee2ae293f016d418c7d6ba05c4863e928
+  ZegoExpressAudio: ee704659b1e7f7a8e80734eb111327143926fdf8
+
+PODFILE CHECKSUM: d6ebd6e67ffba8ef78d98c3c3f6f7fa268d453c5
+
+COCOAPODS: 1.16.2

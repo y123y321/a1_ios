@@ -1,0 +1,3 @@
+${PODS_ROOT}/Target Support Files/Pods-QYPUCT/Pods-QYPUCT-frameworks.sh
+${PODS_ROOT}/TXIMSDK_iOS/ImSDK.framework
+${PODS_XCFRAMEWORKS_BUILD_DIR}/ZegoExpressAudio/ZegoExpressEngine.framework/ZegoExpressEngine

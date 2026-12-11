@@ -1,0 +1,13 @@
+
+#import "QYCLA_DefaultPageController.h"
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface QYCLA_MyBillController : QYCLA_DefaultPageController
+
+@property (nonatomic, assign) BOOL qyParm_isTechnician;
+
+
+@end
+
+NS_ASSUME_NONNULL_END
