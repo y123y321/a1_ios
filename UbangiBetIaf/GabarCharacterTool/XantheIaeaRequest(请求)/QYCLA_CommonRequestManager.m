@@ -35,6 +35,46 @@
 
 @implementation QYCLA_CommonRequestManager
 
++ (void)qyFunc_getCustomerSupportURL:(void (^)(NSString *url))completion {
+    if ([QYCLA_UserDefaults qyFunc_getUserModel].key_id.length != 32) {
+        [Toast showTipsViewWithString:@"请先登录 App"];
+        return;
+    }
+
+    [[RequestManager shareInstance] qyFunc_requestWithPath:@"support/entry" pamameters:@{}
+        qySucHandler:^(NSDictionary *response) {
+            NSDictionary *data = [response[@"d"] isKindOfClass:[NSDictionary class]] ? response[@"d"] : @{};
+            NSString *url = [data[@"customer_service_url"] isKindOfClass:[NSString class]]
+                ? data[@"customer_service_url"] : @"";
+            NSURLComponents *entry = [NSURLComponents componentsWithString:url];
+            NSURLComponents *api = [NSURLComponents componentsWithString:YZEApiUrl ?: @""];
+            NSString *scheme = entry.scheme.lowercaseString;
+            BOOL https = [scheme isEqualToString:@"https"];
+            BOOL local = [scheme isEqualToString:@"http"] && [entry.host.lowercaseString isEqualToString:@"a1api.localhost"]
+                && [YZEJPushEnvironment isEqualToString:@"dev"];
+            NSInteger defaultPort = https ? 443 : 80;
+            NSInteger entryPort = entry.port ? entry.port.integerValue : defaultPort;
+            NSInteger apiPort = api.port ? api.port.integerValue : defaultPort;
+            NSCharacterSet *nonHex = [[NSCharacterSet characterSetWithCharactersInString:@"0123456789abcdef"] invertedSet];
+            if ((!https && !local) || ![scheme isEqualToString:api.scheme.lowercaseString] ||
+                ![entry.host.lowercaseString isEqualToString:api.host.lowercaseString] || entryPort != apiPort ||
+                ![entry.percentEncodedPath isEqualToString:@"/support-ui/index.html"] || entry.user || entry.password ||
+                entry.query || entry.percentEncodedFragment.length != 64 ||
+                [entry.percentEncodedFragment rangeOfCharacterFromSet:nonHex].location != NSNotFound) {
+                [Toast showTipsViewWithString:@"客服页面地址无效"];
+                return;
+            }
+            if (completion) completion(url);
+        } qyFiaHandler:^(NSError *error) {} showLoading:YES];
+}
+
++ (void)qyFunc_openCustomerSupport {
+    [self qyFunc_getCustomerSupportURL:^(NSString *url) {
+        [QYCLA_YZEGlobalTool qyFunc_pushWebVC:url];
+    }];
+}
+
+
 + (void)qyFunc_userEditInfoWithParameters:(NSMutableDictionary *)parameters qySucHandler:(void (^)(void))successHander {
     [self qyFunc_userEditInfoWithParameters:parameters qySucHandler:successHander otherHandler:^{
     }];;

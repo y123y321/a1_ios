@@ -1,6 +1,7 @@
 
 #import "QYCLA_CommonProblemController.h"
 #import "QYCLA_FeedbackController.h"
+#import "QYCLA_CommonRequestManager.h"
 @interface QYCLA_CommonProblemController ()
 
 @end
@@ -9,14 +10,15 @@
 - (void)viewDidLoad {
     
 
-    self.url = [QYCLA_UserDefaults qyFunc_getUserModel].customer_service_url;
-    
-    
     [super viewDidLoad];
     self.view.backgroundColor = kColor(0xffffff);
-
     [self eiliao_setUpNavigationBar];
-    
+
+    __weak typeof(self) weakSelf = self;
+    [QYCLA_CommonRequestManager qyFunc_getCustomerSupportURL:^(NSString *url) {
+        weakSelf.url = url;
+        [weakSelf.webView setUrl:url];
+    }];
 }
 
 - (void)eiliao_setUpNavigationBar {

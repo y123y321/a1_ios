@@ -187,7 +187,7 @@
 - (void)ml_setRequest {
     NSMutableURLRequest *qyParm_res = [[NSMutableURLRequest alloc] initWithURL:[[NSURL alloc] initWithString:self.url] ];
     QYCLA_UserModel *qyParm_userModel = [QYCLA_UserDefaults qyFunc_getUserModel];
-    if (qyParm_userModel != nil && qyParm_userModel.access_token.isNotBlank) {
+    if (![qyParm_res.URL.path isEqualToString:@"/support-ui/index.html"] && qyParm_userModel.access_token.isNotBlank) {
         [qyParm_res setValue:qyParm_userModel.access_token forHTTPHeaderField:kHMD("access-token")];
         [qyParm_res setValue:qyParm_userModel.access_token forHTTPHeaderField:kHMD("Authorization")];
     }
@@ -199,7 +199,9 @@
 - (void)webView:(WKWebView *)webView decidePolicyForNavigationAction:(WKNavigationAction *)navigationAction decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     
     NSString *qyParm_str = navigationAction.request.URL.absoluteString;
-    kLog(@"webview---%@", qyParm_str);
+    NSURLComponents *safeURL = [NSURLComponents componentsWithURL:navigationAction.request.URL resolvingAgainstBaseURL:NO];
+    safeURL.fragment = nil;
+    kLog(@"webview---%@", safeURL.string);
     
     if ([qyParm_str containsString:kHMD("?goto_browser=1")]) {
         

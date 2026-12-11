@@ -5,6 +5,7 @@
 #import "AppDelegate.h"
 #import "NSString+AES.h"
 #import "A1APIRequestTransport.h"
+#import "QYCLA_CommonRequestManager.h"
 
 #import "AppDelegate+Logout.h"
 #import "QYCLA_JPSuspensionEntrance.h"
@@ -322,7 +323,7 @@
                 }];
             } else if (code == 10091){
                 [QYCLA_YZEGlobalTool qyFunc_showTitle:@"" content:message leftTitle:@"取消" rightRititle:@"联系客服" rightAction:^{
-                    [QYCLA_YZEGlobalTool qyFunc_pushWebVC:[QYCLA_UserDefaults qyFunc_getUserModel].customer_service_url];
+                    [QYCLA_CommonRequestManager qyFunc_openCustomerSupport];
                 }];
             } else if (code == 10090){
                 [QYCLA_YZEGlobalTool qyFunc_showTitle:@"" content:message leftTitle:@"取消" rightRititle:@"开始识别" rightAction:^{
@@ -398,6 +399,9 @@
             UIViewController *viewController = [QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor];
             [viewController.navigationController pushViewController:controller animated:YES];
         }];
+    } else if (code == 10091) {
+        [QYCLA_YZEGlobalTool qyFunc_showTitle:@"" content:message leftTitle:@"取消" rightRititle:@"联系客服"
+                                 rightAction:^{ [QYCLA_CommonRequestManager qyFunc_openCustomerSupport]; }];
     } else if (code == 10090) {
         [QYCLA_YZEGlobalTool qyFunc_showTitle:@"" content:message leftTitle:@"取消" rightRititle:@"开始识别"
                                  rightAction:^{ [self FastCer]; }];

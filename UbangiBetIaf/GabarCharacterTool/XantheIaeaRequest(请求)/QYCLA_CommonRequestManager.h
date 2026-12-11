@@ -37,6 +37,8 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)qyFunc_getTechnicianInfoWithUser_id:(NSString *)user_id qySucHandler:(void (^)(id responseObject))qySucHandler qyParm_endRefresh:(void (^)(void))qyParm_endRefresh showLoading:(BOOL)showLoading;
 
 + (void)qyFunc_getConfigInfoWithSuccessHandler:(void (^)(void))qySucHandler;
++ (void)qyFunc_getCustomerSupportURL:(void (^)(NSString *url))completion;
++ (void)qyFunc_openCustomerSupport;
 + (void)qyFunc_userEnterRoomWithRoom_id:(NSString *)room_id room_password:(NSString *)room_password inviteUserId:(NSString *)inviteUserId qySucHandler:(void (^)(id responseObject))qySucHandler otherCodeHandler:(void (^)(id responseObject))otherCodeHandler;
 + (void)qyFunc_enterHostSeatWithRoom_id:(NSString *)room_id qySucHandler:(void (^)(id responseObject))qySucHandler qyParm_endRefresh:(void(^)(void))qyParm_endRefresh;
 + (void)qyFunc_enterSeatWithParameters:(NSMutableDictionary *)parameters qySucHandler:(void (^)(id responseObject))qySucHandler qyParm_endRefresh:(void(^)(void))qyParm_endRefresh;
