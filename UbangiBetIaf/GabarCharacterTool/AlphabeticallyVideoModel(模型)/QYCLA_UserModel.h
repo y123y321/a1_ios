@@ -34,6 +34,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy) NSString *activity_open;
 
 @property (nonatomic, copy) NSString *access_token;
+@property (nonatomic, copy) NSString *key_id;
 @property (nonatomic, copy) NSString *user_rich_level;
 @property (nonatomic, copy) NSString *user_number;
 @property (nonatomic, copy) NSString *user_follow_total;

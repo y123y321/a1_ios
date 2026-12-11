@@ -1062,6 +1062,7 @@
 		A5669D41887023D9D8B4D5FB /* QYCLA_HWPanModalAnimator.m in Sources */ = {isa = PBXBuildFile; fileRef = 73288631E6A548AAD4452710 /* QYCLA_HWPanModalAnimator.m */; };
 		A5D6795DDCBD81B6ED81BB49 /* RequestManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 76E335C75443C8742EED341A /* RequestManager.m */; };
 		A11A9E4D5B0F4B169D9D0003 /* A1APIClientCrypto.m in Sources */ = {isa = PBXBuildFile; fileRef = A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */; };
+		A11A9E4D5B0F4B169D9D0004 /* A1APIRequestTransport.m in Sources */ = {isa = PBXBuildFile; fileRef = A11A9E4D5B0F4B169D9D0005 /* A1APIRequestTransport.m */; };
 		A617CC940F514ADF4482EDCE /* TABAnimationMethod.m in Sources */ = {isa = PBXBuildFile; fileRef = DB095DF29C13C97CA34AD117 /* TABAnimationMethod.m */; };
 		A6269432A0D787BBC577BBFF /* QYCLA_SystemAnnounceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A53D7C82B2A8A8DD03F959 /* QYCLA_SystemAnnounceController.m */; };
 		A64B2CF5BBFD53BB03F760BA /* QYCLA_TaskMainVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 010774CF417BF2D2811A5816 /* QYCLA_TaskMainVC.m */; };
@@ -3214,6 +3215,8 @@
 		76E335C75443C8742EED341A /* RequestManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RequestManager.m; sourceTree = "<group>"; };
 		A11A9E4D5B0F4B169D9D0001 /* A1APIClientCrypto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = A1APIClientCrypto.h; sourceTree = "<group>"; };
 		A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = A1APIClientCrypto.m; sourceTree = "<group>"; };
+		A11A9E4D5B0F4B169D9D0006 /* A1APIRequestTransport.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = A1APIRequestTransport.h; sourceTree = "<group>"; };
+		A11A9E4D5B0F4B169D9D0005 /* A1APIRequestTransport.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = A1APIRequestTransport.m; sourceTree = "<group>"; };
 		76FBBDA39B5600A2B9B430BF /* QYCLA_XZRefundVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QYCLA_XZRefundVC.m; sourceTree = "<group>"; };
 		77193B66D6E8490744DF35F3 /* QYCLA_GIFHeaderRefresh.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = QYCLA_GIFHeaderRefresh.bundle; sourceTree = "<group>"; };
 		774228EA17875CB876D293BA /* WHC_StackView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WHC_StackView.m; sourceTree = "<group>"; };
@@ -12317,6 +12320,8 @@
 		B439C04B9B9B7F2443FEE58C /* XantheIaeaRequest(请求) */ = {
 			isa = PBXGroup;
 			children = (
+				A11A9E4D5B0F4B169D9D0006 /* A1APIRequestTransport.h */,
+				A11A9E4D5B0F4B169D9D0005 /* A1APIRequestTransport.m */,
 				A11A9E4D5B0F4B169D9D0008 /* A1AESGCM.swift */,
 				A11A9E4D5B0F4B169D9D0001 /* A1APIClientCrypto.h */,
 				A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */,
@@ -16615,6 +16620,7 @@
 				A5D6795DDCBD81B6ED81BB49 /* RequestManager.m in Sources */,
 				A11A9E4D5B0F4B169D9D0007 /* A1AESGCM.swift in Sources */,
 				A11A9E4D5B0F4B169D9D0003 /* A1APIClientCrypto.m in Sources */,
+				A11A9E4D5B0F4B169D9D0004 /* A1APIRequestTransport.m in Sources */,
 				C35DD2F402B7921E0F899DCB /* UIViewController+WQWBuriedPoint.m in Sources */,
 				940D4C5C4054D9B4253151CC /* QYCLA_NBLFileListShowViewController.m in Sources */,
 				2FD6A7F76B9FDCD80B3CF43D /* QYCLA_UserRoomCell.m in Sources */,

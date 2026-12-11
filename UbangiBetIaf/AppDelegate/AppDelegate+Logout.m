@@ -6,6 +6,7 @@
 #import "QYCLA_JPSuspensionEntrance.h"
 #import "QYCLA_VoiceRoomTool.h"
 #import "LEEAlert.h"
+#import "A1APIRequestTransport.h"
 @implementation AppDelegate (Logout)
 
 
@@ -64,6 +65,7 @@
     [QYCLA_MGJRouter openURL:qyParm_MCOQuitRoomRouter];
     
     [QYCLA_UserDefaults qyFunc_deleteUserModel];
+    [[A1APIRequestTransport sharedInstance] cancelRequests];
     
     [UIApplication sharedApplication].applicationIconBadgeNumber = 0;
     

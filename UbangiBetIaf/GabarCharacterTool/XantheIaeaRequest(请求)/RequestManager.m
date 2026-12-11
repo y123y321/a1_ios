@@ -4,6 +4,7 @@
 #import "QYCLA_Loading.h"
 #import "AppDelegate.h"
 #import "NSString+AES.h"
+#import "A1APIRequestTransport.h"
 
 #import "AppDelegate+Logout.h"
 #import "QYCLA_JPSuspensionEntrance.h"
@@ -153,43 +154,45 @@
     
     
     
-    AppDelegate *appDelegate = (AppDelegate *)[UIApplication sharedApplication].delegate;
-    
-    [LogTool insertLogData:kstrForMat(kHMD("request--"), path)  withDic:@{kHMD("parm"):parameters?parameters:@""}];
-    
-    if (showLoading) {
-        [[QYCLA_Loading shareInstance] qyFunc_showLoading];
+    if (!NSThread.isMainThread) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [self qyFunc_requestWithPath:path pamameters:parameters qySucHandler:qySucHandler
+                       otherCodeHandler:otherCodeHandler qyFiaHandler:qyFiaHandler
+                       qyParm_endRefresh:qyParm_endRefresh showLoading:showLoading];
+        });
+        return;
     }
     
+    NSMutableDictionary *wholeParameter = [NSMutableDictionary dictionaryWithDictionary:parameters ?: @{}];
+    [wholeParameter addEntriesFromDictionary:[QYCLA_YZEGlobalTool qyFunc_getPublicParameters]];
+    if ([path hasPrefix:@"/"]) path = [path substringFromIndex:1];
+    if (showLoading) [[QYCLA_Loading shareInstance] qyFunc_showLoading];
+
+    NSURL *requestURL = [NSURL URLWithString:path];
+    BOOL external = requestURL.scheme.length && requestURL.host.length;
+    if (!external) {
+        self.qyParm_requestUrl = [NSString stringWithFormat:@"%@%@", YZEApiUrl, path];
+        [[A1APIRequestTransport sharedInstance] sendPath:path parameters:wholeParameter
+                                              completion:^(NSDictionary *response, NSError *error) {
+            if (showLoading) [[QYCLA_Loading shareInstance] qyFunc_hideLoading];
+            if (qyParm_endRefresh) qyParm_endRefresh();
+            if (error) {
+                if (qyFiaHandler) qyFiaHandler(error);
+                if (![error.domain isEqualToString:NSURLErrorDomain] || error.code != NSURLErrorCancelled) {
+                    [Toast showTipsViewWithString:error.localizedDescription ?: @"网络请求失败"];
+                }
+                return;
+            }
+            [self qyFunc_handleA1Response:response path:path successHandler:qySucHandler
+                        otherCodeHandler:otherCodeHandler];
+        }];
+        return;
+    }
+
+    NSString *url = requestURL.absoluteString;
     self.manager.requestSerializer.timeoutInterval = 15;
-    
-    NSMutableDictionary *wholeParameter = [NSMutableDictionary dictionaryWithDictionary:parameters];
-    [wholeParameter setValuesForKeysWithDictionary:[QYCLA_YZEGlobalTool qyFunc_getPublicParameters]];
-    
-    
-    NSDictionary *headerFieldValueDictionary = @{kHMD("ENCODE"):kHMD("gz2")};
-    
-    if (headerFieldValueDictionary != nil) {
-        for (NSString *httpHeaderField in headerFieldValueDictionary.allKeys) {
-            NSString *value = headerFieldValueDictionary[httpHeaderField];
-            [self.manager.requestSerializer setValue:value forHTTPHeaderField:httpHeaderField];
-        }
-    }
-    
-    if ([path hasPrefix:@"/"]) {
-        path = [path substringFromIndex:1];
-    }
-    
-    NSString *url;
-    if ([path isEqualToString:KFUploadURL]) {
-        url = path;
-    }else if ([path hasPrefix:@"http"])
-        url = path;
-    else {
-        url = [NSString stringWithFormat:@"%@%@", YZEApiUrl, path];
-    };
-    
-  
+    [self.manager.requestSerializer setValue:@"gz2" forHTTPHeaderField:@"ENCODE"];
+
     QYCLA_UserModel *qyParm_userModel = [QYCLA_UserDefaults qyFunc_getUserModel];
     NSMutableDictionary *access_token = [NSMutableDictionary dictionary];
     if (qyParm_userModel != nil && qyParm_userModel.access_token.isNotBlank) {
@@ -197,13 +200,8 @@
     }
     
    
-    if (![path hasPrefix:@"http"]) {
-        url = [NSString stringWithFormat:@"%@?defenseSign=%@",url,[NSString getSignForUrlPath:path]];
-    }
-    
     self.qyParm_requestUrl = url;
-    kLog(@"请求地址-- %@ \n%@", url, parameters);
-    
+
     NSURLSessionDataTask * task = [self.manager POST:url parameters:wholeParameter headers:access_token progress:^(NSProgress * _Nonnull uploadProgress) {
         
     } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
@@ -357,6 +355,55 @@
         [self.qyParm_tasksArrays removeObject:task];
     }];
     [self.qyParm_tasksArrays addObject:task];
+}
+
+- (void)qyFunc_handleA1Response:(NSDictionary *)response
+                           path:(NSString *)path
+                 successHandler:(void (^)(id responseObject))successHandler
+              otherCodeHandler:(void (^)(id responseObject))otherCodeHandler {
+    NSInteger code = [response[@"c"] integerValue];
+    if (code == 0) {
+        if (successHandler) successHandler(response);
+        return;
+    }
+
+    if (otherCodeHandler) otherCodeHandler(response);
+    NSString *message = [NSString stringWithFormat:@"%@", response[@"m"] ?: @""];
+    if (code == 10001) {
+        [Toast showTipsViewWithString:message];
+        if (![path hasPrefix:@"account/login/"] && ![path isEqualToString:@"account/register/index"] &&
+            [QYCLA_UserDefaults qyFunc_getUserModel].key_id.length) {
+            [self mp_tokenHaveBeenExpiredWithMessage:message];
+        }
+    } else if (code == 10010 || code == 10044) {
+        [QYCLA_YZEGlobalTool qyFunc_checkBindPhoneWithMessage:message];
+    } else if (code == 10031) {
+        [[NSNotificationCenter defaultCenter] postNotificationName:qyParm_MCOUserNotInRoomNotification object:nil];
+        NSDictionary *data = [response[@"d"] isKindOfClass:[NSDictionary class]] ? response[@"d"] : @{};
+        if ([data[@"extra_msg"] isKindOfClass:[NSString class]]) {
+            [QYCLA_YZEGlobalTool qyFunc_showAlertTipsView:data[@"extra_msg"]];
+        }
+    } else if (code == 10027) {
+        [self qyFunc_gotoRechargeWithMessage:message];
+    } else if (code == 10057 || code == 10058 || code == 10094) {
+        [self qyFunc_teenagerAllWithMessage:code];
+    } else if (code == 10059) {
+        [self qyFunc_cardAlertWithMessage:message];
+    } else if (code == 10064) {
+        [QYCLA_YZEGlobalTool qyFunc_gotoTaskWithTitle:message message:@"" qyParm_rechargeSuccessHandler:^{}];
+    } else if (code == 10054) {
+        [QYCLA_YZEGlobalTool qyFunc_showTitle:@"温馨提示" content:message leftTitle:@"取消"
+                                  rightRititle:@"实名" rightAction:^{
+            QYCLA_UserCertificationController *controller = [[QYCLA_UserCertificationController alloc] init];
+            UIViewController *viewController = [QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor];
+            [viewController.navigationController pushViewController:controller animated:YES];
+        }];
+    } else if (code == 10090) {
+        [QYCLA_YZEGlobalTool qyFunc_showTitle:@"" content:message leftTitle:@"取消" rightRititle:@"开始识别"
+                                 rightAction:^{ [self FastCer]; }];
+    } else {
+        [Toast showTipsViewWithString:message];
+    }
 }
 
 
