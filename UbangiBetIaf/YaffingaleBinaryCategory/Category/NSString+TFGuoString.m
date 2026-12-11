@@ -313,43 +313,6 @@ return [predicate evaluateWithObject:content];
     return string;
 }
 
-+ (NSString *)randomString:(NSInteger)num {
-    
-    NSString *string = [[NSString alloc]init];
-     for (int i = 0; i < num; i++) {
-         int number = arc4random() % 36;
-         if (number < 10) {
-             int figure = arc4random() % 10;
-             NSString *tempString = [NSString stringWithFormat:@"%d", figure];
-             string = [string stringByAppendingString:tempString];
-         }else {
-             int figure = (arc4random() % 26) + 97;
-             char character = figure;
-             NSString *tempString = [NSString stringWithFormat:@"%c", character];
-             string = [string stringByAppendingString:tempString];
-         }
-     }
-     return string;
-    
-}
-
-+ (NSString *)getSignForUrlPath:(NSString *)path {
-    
-    NSString *timeStamp = [NSString qyFunc_getCurrentTimeStamp];
-    NSNumber *signTime = [[NSUserDefaults standardUserDefaults] objectForKey:@"YZSignTimeSpace"];
-//    kLog(@"NSNumber= %d",signTime.intValue);
-    int currentTimeInt = timeStamp.intValue + signTime.intValue;
-//    kLog(@"timeStamp= %@",timeStamp);
-//    kLog(@"currentTimeInt= %d",currentTimeInt);
-    NSString *currentTime = @(currentTimeInt).stringValue;
-    
-    NSString *mdtString = [NSString randomString:16];
-    NSString *signString =  [[NSUserDefaults standardUserDefaults] objectForKey:@"YZImageSign"];
-    NSString *hashString = [NSString stringWithFormat:@"/%@@%@@%@@%@",path,currentTime,mdtString,signString];
-    NSString *defenseSign = [NSString stringWithFormat:@"%@-%@-%@" ,currentTime ,mdtString,hashString.md5String];
-    return defenseSign;
-}
-
 //密码只包含数字和大小字母 8-64位
 +(BOOL)judgePassWordLegal:(NSString *)pass{
     // 验证密码长度

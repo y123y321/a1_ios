@@ -322,7 +322,7 @@
     UIViewController *vc = [QYCLA_YZEGlobalTool qyFunc_findCurrentViewControllor];
     
     QYCLA_SeatInstructionBaseView *view = [[QYCLA_SeatInstructionBaseView alloc] initWithFrame:vc.view.bounds];
-    view.qyParm_webUrl = [NSString stringWithFormat:@"%@%@?defenseSign=%@", YZEApiUrl, qyParm_MCOBattleInstructionPtotocol,[NSString getSignForUrlPath:qyParm_MCOBattleInstructionPtotocol]];
+    view.qyParm_webUrl = [NSString stringWithFormat:@"%@%@", YZEApiUrl, qyParm_MCOBattleInstructionPtotocol];
     
     [vc.view addSubview:view];
 }

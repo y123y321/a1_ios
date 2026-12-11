@@ -67,10 +67,6 @@ NS_ASSUME_NONNULL_BEGIN
 +(BOOL)judgePassWordLow:(NSString *)pass;
 ///  验证密码是否包含大写字母
 +(BOOL)judgePassWordUpper:(NSString *)pass;
-//随机字符串
-+ (NSString *)randomString:(NSInteger)num;
-//sign 签名
-+ (NSString *)getSignForUrlPath:(NSString *)path;
 
     
 /// 将字符串倒序排序

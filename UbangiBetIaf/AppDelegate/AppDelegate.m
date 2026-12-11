@@ -98,18 +98,13 @@
 //#endif
     
     [QYCLA_MGJRouter registerURLPattern:@"xz://RegisterAct" toHandler:^(NSDictionary *routerParameters) {
-        BOOL first = [[NSUserDefaults standardUserDefaults] boolForKey:kHMD("first_yinsizhengce")];
-        
-        NSString *currentString = [[NSUserDefaults standardUserDefaults] objectForKey:@"YZImageSign"] ;
-        if ([NSString isBlankString:currentString]) {
-            [self settingSurroundings:^{
-            }];
-        }
-        if (first) {
-            BOOL qyParm_isActivate = [[NSUserDefaults standardUserDefaults] boolForKey:@"ActivateDeviceKey"];
-            if (qyParm_isActivate == NO) {
-                [self qyFunc_activateDevice];
-            }
+        BOOL consent = [[NSUserDefaults standardUserDefaults] boolForKey:kHMD("first_yinsizhengce")];
+        if (!consent) return;
+        BOOL activated = [[NSUserDefaults standardUserDefaults] boolForKey:@"ActivateDeviceKey"];
+        if (activated) {
+            [QYCLA_CommonRequestManager qyFunc_getConfigInfoWithSuccessHandler:^{}];
+        } else {
+            [self qyFunc_activateDevice];
         }
     }];
     
