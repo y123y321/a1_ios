@@ -181,10 +181,6 @@
 
         
         QYCLA_UserModel *qyParm_userModel = [QYCLA_UserModel qyFunc_modelWithJson:data];
-        QYCLA_UserModel *activeUser = [QYCLA_UserDefaults qyFunc_getUserModel];
-        if ([qyParm_userModel.user_id isEqualToString:activeUser.user_id]) {
-            qyParm_userModel.key_id = activeUser.key_id;
-        }
         [QYCLA_UserDefaults qyFunc_storeUserModel:qyParm_userModel];
         
       

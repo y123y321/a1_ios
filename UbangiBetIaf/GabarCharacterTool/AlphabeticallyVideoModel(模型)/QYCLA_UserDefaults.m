@@ -141,6 +141,11 @@ static NSString * const qyParm_NEED_PK_GUIDANCE = @"NEED_PK_GUIDANCE";
 }
 
 + (void)qyFunc_storeUserModel:(QYCLA_UserModel *)qyParm_userModel {
+    QYCLA_UserModel *activeUser = [self qyFunc_getUserModel];
+    if (!qyParm_userModel.key_id.length && [qyParm_userModel.user_id isEqualToString:activeUser.user_id]) {
+        qyParm_userModel.key_id = activeUser.key_id;
+    }
+
     NSData *data = [NSKeyedArchiver archivedDataWithRootObject:qyParm_userModel];
     [[NSUserDefaults standardUserDefaults] setObject:data forKey:qyParm_USER_MODEL_KEY];
     [[NSUserDefaults standardUserDefaults] synchronize];
