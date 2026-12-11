@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A11A9E4D5B0F4B169D9D0007 /* A1AESGCM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A9E4D5B0F4B169D9D0008 /* A1AESGCM.swift */; };
+		A11A9E4D5B0F4B169D9D0009 /* CryptoSwift in Frameworks */ = {isa = PBXBuildFile; productRef = A11A9E4D5B0F4B169D9D000A /* CryptoSwift */; };
 		0008DC2FF4B95A123354F64B /* QYCLA_JPGiftShowView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E31924C81679CCA094FDA1A /* QYCLA_JPGiftShowView.m */; };
 		0009AFE4F040941B36DBD9DF /* QYCLA_BUserBoxImageView.m in Sources */ = {isa = PBXBuildFile; fileRef = D15E545871FDDB465B683F1C /* QYCLA_BUserBoxImageView.m */; };
 		000FC3A23C5B2049E6B6D426 /* QYCLA_VoiceRoomInfoListCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 810BD64BD524E8CC49E039D2 /* QYCLA_VoiceRoomInfoListCell.m */; };
@@ -1059,6 +1061,7 @@
 		A55221062B00750643EB5258 /* QYCLA_CZHFileTool.m in Sources */ = {isa = PBXBuildFile; fileRef = B0860E71A4F0782AF826C3B3 /* QYCLA_CZHFileTool.m */; };
 		A5669D41887023D9D8B4D5FB /* QYCLA_HWPanModalAnimator.m in Sources */ = {isa = PBXBuildFile; fileRef = 73288631E6A548AAD4452710 /* QYCLA_HWPanModalAnimator.m */; };
 		A5D6795DDCBD81B6ED81BB49 /* RequestManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 76E335C75443C8742EED341A /* RequestManager.m */; };
+		A11A9E4D5B0F4B169D9D0003 /* A1APIClientCrypto.m in Sources */ = {isa = PBXBuildFile; fileRef = A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */; };
 		A617CC940F514ADF4482EDCE /* TABAnimationMethod.m in Sources */ = {isa = PBXBuildFile; fileRef = DB095DF29C13C97CA34AD117 /* TABAnimationMethod.m */; };
 		A6269432A0D787BBC577BBFF /* QYCLA_SystemAnnounceController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A53D7C82B2A8A8DD03F959 /* QYCLA_SystemAnnounceController.m */; };
 		A64B2CF5BBFD53BB03F760BA /* QYCLA_TaskMainVC.m in Sources */ = {isa = PBXBuildFile; fileRef = 010774CF417BF2D2811A5816 /* QYCLA_TaskMainVC.m */; };
@@ -1805,6 +1808,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A11A9E4D5B0F4B169D9D0008 /* A1AESGCM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = A1AESGCM.swift; sourceTree = "<group>"; };
 		0016CA16A4F628F6E76593F8 /* QYCLA_HS_DecorationPersonalNumController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QYCLA_HS_DecorationPersonalNumController.h; sourceTree = "<group>"; };
 		00AF2EBA59740B8E74E8713C /* QYCLA_UserDefaults.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QYCLA_UserDefaults.m; sourceTree = "<group>"; };
 		00F029C92DE908610F428F84 /* QYCLA_HomeCategoryTypeModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QYCLA_HomeCategoryTypeModel.m; sourceTree = "<group>"; };
@@ -3208,6 +3212,8 @@
 		7673E08905DF20825CBA8156 /* QYCLA_YZEUIKitConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = QYCLA_YZEUIKitConfig.h; sourceTree = "<group>"; };
 		76A588180F0E1F5647415256 /* QYCLA_HNPlaceholderTextView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = QYCLA_HNPlaceholderTextView.m; sourceTree = "<group>"; };
 		76E335C75443C8742EED341A /* RequestManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RequestManager.m; sourceTree = "<group>"; };
+		A11A9E4D5B0F4B169D9D0001 /* A1APIClientCrypto.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = A1APIClientCrypto.h; sourceTree = "<group>"; };
+		A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = A1APIClientCrypto.m; sourceTree = "<group>"; };
 		76FBBDA39B5600A2B9B430BF /* QYCLA_XZRefundVC.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = QYCLA_XZRefundVC.m; sourceTree = "<group>"; };
 		77193B66D6E8490744DF35F3 /* QYCLA_GIFHeaderRefresh.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = QYCLA_GIFHeaderRefresh.bundle; sourceTree = "<group>"; };
 		774228EA17875CB876D293BA /* WHC_StackView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WHC_StackView.m; sourceTree = "<group>"; };
@@ -5230,6 +5236,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A11A9E4D5B0F4B169D9D0009 /* CryptoSwift in Frameworks */,
 				8328E82DE921B128E48A20C7 /* iAd.framework in Frameworks */,
 				573E96F8AADAD479EA3D91ED /* ZolozSensorServices.framework in Frameworks */,
 				5A42E3CBE714F28E6EEAB03B /* libc++.1.tbd in Frameworks */,
@@ -12310,6 +12317,9 @@
 		B439C04B9B9B7F2443FEE58C /* XantheIaeaRequest(请求) */ = {
 			isa = PBXGroup;
 			children = (
+				A11A9E4D5B0F4B169D9D0008 /* A1AESGCM.swift */,
+				A11A9E4D5B0F4B169D9D0001 /* A1APIClientCrypto.h */,
+				A11A9E4D5B0F4B169D9D0002 /* A1APIClientCrypto.m */,
 				F20018DEF4EC075637D1DB80 /* RequestManager.h */,
 				76E335C75443C8742EED341A /* RequestManager.m */,
 				DD1034F1923C9D4A8A114248 /* QYCLA_CommonRequestManager.h */,
@@ -15061,6 +15071,9 @@
 			dependencies = (
 			);
 			name = QYPUCT;
+			packageProductDependencies = (
+				A11A9E4D5B0F4B169D9D000A /* CryptoSwift */,
+			);
 			productName = QYPUCT;
 			productReference = 80F9A87E2E07C492EE7F0B7A /* qyta.app */;
 			productType = "com.apple.product-type.application";
@@ -15115,6 +15128,9 @@
 				Base,
 			);
 			mainGroup = 5179E4F7482FCEAAE90AF2B1;
+			packageReferences = (
+				A11A9E4D5B0F4B169D9D000B /* XCRemoteSwiftPackageReference "CryptoSwift" */,
+			);
 			productRefGroup = 19D40ACBF650379F8DB33D6F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -16597,6 +16613,8 @@
 				DAE07796BBD884CEAF9B5314 /* QYCLA_RequestUrlConst.m in Sources */,
 				6DE65055892544DF2500EBF6 /* QYCLA_JPSuspensionTransition.m in Sources */,
 				A5D6795DDCBD81B6ED81BB49 /* RequestManager.m in Sources */,
+				A11A9E4D5B0F4B169D9D0007 /* A1AESGCM.swift in Sources */,
+				A11A9E4D5B0F4B169D9D0003 /* A1APIClientCrypto.m in Sources */,
 				C35DD2F402B7921E0F899DCB /* UIViewController+WQWBuriedPoint.m in Sources */,
 				940D4C5C4054D9B4253151CC /* QYCLA_NBLFileListShowViewController.m in Sources */,
 				2FD6A7F76B9FDCD80B3CF43D /* QYCLA_UserRoomCell.m in Sources */,
@@ -17595,6 +17613,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A11A9E4D5B0F4B169D9D000B /* XCRemoteSwiftPackageReference "CryptoSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/krzyzanowskim/CryptoSwift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A11A9E4D5B0F4B169D9D000A /* CryptoSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A11A9E4D5B0F4B169D9D000B /* XCRemoteSwiftPackageReference "CryptoSwift" */;
+			productName = CryptoSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C285E0C357C00E54A983B47B /* Project object */;
 }
