@@ -141,40 +141,12 @@
     [self qyFunc_addNotification];
     [self qyFunc_addRouter];
     
-    [self qyFunc_getActivityData];
+    self.qyParm_activityView.hidden = YES;
+    UIView *activityAnchor = [self.qyParm_baseModel.egg_open_flg isEqualToString:@"Y"]
+        ? self.qyParm_eggButton : self.qyParm_redBagBgImageView;
+    self.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0, activityAnchor);
     
 }
-
-- (void)qyFunc_getActivityData {
-    
-    NSMutableDictionary *parameters = [NSMutableDictionary dictionary];
-    parameters[@"room_id"] = self.qyParm_baseModel.room_id;
-
-
-    parameters[kHMD("show_turntable")] = @"N";
-
-
-    
-    [[RequestManager shareInstance] qyFunc_requestWithPath:kHMD("user/activity/list") pamameters:parameters qySucHandler:^(id  _Nonnull responseObject) {
-        
-        NSDictionary *d = [responseObject valueForKey:@"d"];
-        NSArray *list = [d valueForKey:@"list"];
-        if (list.count > 0) {
-            self.qyParm_activityView.hidden = NO;
-            [self.qyParm_activityView qyFunc_setActivityDataWithArray:list];
-        } else {
-            self.qyParm_activityView.hidden = YES;
-            if ([self.qyParm_baseModel.egg_open_flg isEqualToString:@"Y"]) {
-                self.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0,self.qyParm_eggButton);
-            }else{
-                self.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0,self.qyParm_redBagBgImageView);
-            }
-        }
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-    }];
-    
-}
-
 
 //- (void)qyFunc_selfShowEnterAnimation {
 //

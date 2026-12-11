@@ -142,40 +142,14 @@ static NSString *const EGG_ANIMATION_KEY = @"EGG_ANIMATION_KEY";
     
     [self qyFunc_addRouter];
     
-    [self qyFunc_getActivityData];
+    self.qyParm_activityView.hidden = YES;
+    UIView *activityAnchor = [self.qyParm_baseModel.egg_open_flg isEqualToString:@"Y"]
+        ? self.qyParm_eggButton : self.qyParm_redBagBgImageView;
+    self.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0, activityAnchor);
     
 
     
 }
-
-- (void)qyFunc_getActivityData {
-    
-    NSMutableDictionary *parameters = [NSMutableDictionary dictionary];
-    parameters[@"room_id"] = self.qyParm_baseModel.room_id;
-    parameters[kHMD("show_turntable")] = @"N";
-    MJWeakSelf
-    [[RequestManager shareInstance] qyFunc_requestWithPath:kHMD("user/activity/list") pamameters:parameters qySucHandler:^(id  _Nonnull responseObject) {
-        
-        NSDictionary *d = [responseObject valueForKey:@"d"];
-        NSArray *list = [d valueForKey:@"list"];
-        if (list.count > 0) {
-            weakSelf.qyParm_activityView.hidden = NO;
-            [weakSelf.qyParm_activityView qyFunc_setActivityDataWithArray:list];
-        } else {
-            weakSelf.qyParm_activityView.hidden = YES;
-            if ([weakSelf.qyParm_baseModel.egg_open_flg isEqualToString:@"Y"]) {
-                weakSelf.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0,weakSelf.qyParm_eggButton);
-            }else{
-                weakSelf.qyParm_activityView.whc_Size(0, 0).whc_BottomSpaceToView(0,weakSelf.qyParm_redBagBgImageView );
-            }
-        }
-       
-        
-    } qyFiaHandler:^(NSError * _Nonnull error) {
-        
-    }];
-}
-
 
 - (void)qyFunc_addNotification {
     
